@@ -9,3 +9,6 @@ The goal of this project is to create a simple wrapper for command line utils th
 Initially `Git.framework` was created to be used in local environment with no intention to go Appstore. Most probably, Apple review won't be passed as XPC Service is required for this purpose. You may read more about [XPC here](https://developer.apple.com/documentation/xpc). 
 
 If Appstore is your choice, you can try another options like [`Swift` bindings](https://github.com/SwiftGit2/SwiftGit2) to [`libgit2`](https://libgit2.org).
+
+## Table of contents
+- [Basics](https://github.com/way-to-code/git-macOS/wiki/Basics)
