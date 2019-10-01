@@ -12,3 +12,4 @@ If Appstore is your choice, you can try another options like [`Swift` bindings](
 
 ## Table of contents
 - [Basics](https://github.com/way-to-code/git-macOS/wiki/Basics)
+- [Clone](https://github.com/way-to-code/git-macOS/wiki/Cloning)
