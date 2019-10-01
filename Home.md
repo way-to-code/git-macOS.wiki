@@ -1,4 +1,9 @@
-## What is `Git.framework`?
+## Table of contents
+1. [Git.framework](#git.framework)
+2. [Appstore notes](#appstore-notes)
+3. [Documentation](#documentation)
+
+## Git.framework
 `Git.framework` is a high level wrapper for `git` executable for macOS written in Swift. It works with installed `git` and executes git commands by spawning new processes and using well made `git` command design. 
 
 If `git` executable is not installed in the system, `Git.framework` won't work for you.
@@ -10,6 +15,6 @@ Initially `Git.framework` was created to be used in local environment with no in
 
 If Appstore is your choice, you can try another options like [`Swift` bindings](https://github.com/SwiftGit2/SwiftGit2) to [`libgit2`](https://libgit2.org).
 
-## Table of contents
+## Documentation
 - [Basics](https://github.com/way-to-code/git-macOS/wiki/Basics)
 - [Clone](https://github.com/way-to-code/git-macOS/wiki/Cloning)
