@@ -3,6 +3,7 @@
 3. [Tracking progress](#tracking-progress)
 4. [Shallow clone](#shallow-clone)
 5. [Cloning at temporary paths](#cloning-at-temporary-paths)
+6. [Repository path](#repository-path)
 
 ## Simple clone
 
@@ -70,3 +71,13 @@ func clone() {
 ```
 
 Thus, a new temporary path will be created in the system and the clone operation will be performed there. Temporary path will exist until the repository instance is alive. In the example above, temporary path will be freed as soon as `clone` method scope is finished.
+
+## Repository path
+To get a local path of a repository you can use `localPath` variable on `GitRepository` instance
+
+```Swift
+try repository.cloneAtTemporaryPath()
+
+// Prints a local temporary path of a repository instance
+print(repository.localPath)
+```
