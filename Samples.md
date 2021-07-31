@@ -57,7 +57,7 @@ try repository.push(options: pushOptions)
     let remoteList = try repository.listRemotes()
     
     // List all remotes in repository
-    for remote in remoteList{
+    for remote in remoteList {
         print(remote.name)
         print(remote.url)
     }
