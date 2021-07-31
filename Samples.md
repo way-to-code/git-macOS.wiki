@@ -3,6 +3,7 @@ Here you can find some examples how to use Git.framework
 ## Table of contents
 1. [Init a new repository and push to a remote](#init-a-new-repository-and-push-to-a-remote)
 1. [Working with remotes](#working-with-remotes)
+1. [Listing references](#listing-references)
 
 ### Init a new repository and push to a remote
 
@@ -52,22 +53,65 @@ try repository.push(options: pushOptions)
 > - git remote rename \<old\> \<new\>
 
 ```swift
-    // #1. git remote
-    // #2. git remote get-url --all <name>
-    let remoteList = try repository.listRemotes()
+// #1. git remote
+// #2. git remote get-url --all <name>
+let remoteList = try repository.listRemotes()
+
+// List all remotes in repository
+for remote in remoteList {
+    print(remote.name)
+    print(remote.url)
+}
+
+// Take an action with origin
+if var origin = remoteList.origin {
+    // #3. git remote rename <old> <new>
+    try origin.rename(to: "newName")
     
-    // List all remotes in repository
-    for remote in remoteList {
-        print(remote.name)
-        print(remote.url)
-    }
-    
-    // Take an action with origin
-    if var origin = remoteList.origin {
-        // #3. git remote rename <old> <new>
-        try origin.rename(to: "newName")
-        
-        // #4. git remote set-url <name> <newurl>
-        try origin.changeURL(to: URL(string: "https://newRemoteUrl")!)
-    }
+    // #4. git remote set-url <name> <newurl>
+    try origin.changeURL(to: URL(string: "https://newRemoteUrl")!)
+}
+```
+
+### Listing references
+
+> **Related commands**: 
+> - git for-each-ref
+
+```swift
+// Assuming path contains a valid git repository
+let repository = try GitRepository(atPath: path)
+
+// #1. git for-each-ref
+let referencesList = try repository.listReferences()
+
+// Iterate throw all references
+for reference in referencesList {
+    // refs/remotes/origin/feature/feature1
+    print(reference.path)
+
+    // remotes/origin/feature/feature1
+    print(reference.name.fullName)
+
+    // origin/feature/feature1
+    print(reference.name.shortName)
+
+    // feature/feature1
+    print(reference.name.localName)
+
+    // feature1
+    print(reference.name.lastName)
+}
+
+// Get local branches only
+let localBranches = referencesList.localBranches
+
+// Get remote branches only
+let remoteBranches = referencesList.remoteBranches
+
+// Get all tags
+let tags = referencesList.tags
+
+// Get active branch
+let activeReference = referencesList.currentReference
 ```
