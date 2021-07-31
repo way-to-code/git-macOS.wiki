@@ -21,7 +21,7 @@ let initOptions = GitInitOptions()
 initOptions.initialBranchName = "main"
 
 // #1: git init --initial-branch=main
-let repository = try GitRepository.createRepository(atPath: path, options: initOptions)
+let repository = try GitRepository.create(atPath: path, options: initOptions)
 
 // #2: git remote add origin <url>
 let originRemote = try repository.addRemote(name: "origin", url: remoteUrl)
@@ -57,7 +57,7 @@ try repository.push(options: pushOptions)
     let remoteList = try repository.listRemotes()
     
     // List all remotes in repository
-    for remote in remoteList.remotes {
+    for remote in remoteList{
         print(remote.name)
         print(remote.url)
     }
