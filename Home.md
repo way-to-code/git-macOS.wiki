@@ -2,6 +2,9 @@
 1. [Git.framework](#git.framework)
 2. [Appstore notes](#appstore-notes)
 3. [Documentation](#documentation)
+   1. [Basics](https://github.com/way-to-code/git-macOS/wiki/Basics)
+   1. [Clone](https://github.com/way-to-code/git-macOS/wiki/Cloning)
+   1. [Samples](https://github.com/way-to-code/git-macOS/wiki/Samples)
 
 ## Git.framework
 `Git.framework` is a high level wrapper for `git` executable for macOS written in Swift. It works with installed `git` and executes git commands by spawning new processes and using well made `git` command design. 
@@ -18,3 +21,4 @@ If Appstore is your choice, you can try another options like [`Swift` bindings](
 ## Documentation
 - [Basics](https://github.com/way-to-code/git-macOS/wiki/Basics)
 - [Clone](https://github.com/way-to-code/git-macOS/wiki/Cloning)
+- [Samples](https://github.com/way-to-code/git-macOS/wiki/Samples)
