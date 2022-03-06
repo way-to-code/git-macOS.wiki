@@ -4,6 +4,7 @@ Here you can find some examples how to use Git.framework
 1. [Init a new repository and push to a remote](#init-a-new-repository-and-push-to-a-remote)
 1. [Working with remotes](#working-with-remotes)
 1. [Listing references](#listing-references)
+1. [Working with tags](#working-with-tags)
 
 ### Init a new repository and push to a remote
 
@@ -54,7 +55,7 @@ try repository.push(options: pushOptions)
 
 ```swift
 // #1. git remote
-// #2. git remote get-url --all <name>
+// #2. git remote get-url --all \<name\>
 let remoteList = try repository.listRemotes()
 
 // List all remotes in repository
@@ -115,3 +116,29 @@ let tags = referencesList.tags
 // Get active branch
 let activeReference = referencesList.currentReference
 ```
+
+### Working with tags
+
+> **Related commands**: 
+> - git tag -a -m \<commit\>
+> - git tag -d \<tagname\>
+> - git tag -l \<pattern\>
+
+```swift
+// Assuming path contains a valid git repository
+let repository = try GitRepository(atPath: path)
+
+// #1. git tag -a -m
+try repository.tag(options: .annotate(tag: "tag name", message: "Created tag 'tag name'")
+
+// #2. git tag -a -m <commit>
+try repository.tag(options: .annotate(tag: "tag name", message: "Created tag 'tag name'", commitHash: "e1f953fd")
+
+// #3. git tag -d <tagname>
+try repository.tag(options: .delete("tag name"))
+
+// #4. git tag -l
+try repository.listTags()
+
+// #4. git tag -l <pattern>
+try repository.listTags(options: .pattern("v-*"))
