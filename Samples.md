@@ -55,7 +55,7 @@ try repository.push(options: pushOptions)
 
 ```swift
 // #1. git remote
-// #2. git remote get-url --all \<name\>
+// #2. git remote get-url --all <name>
 let remoteList = try repository.listRemotes()
 
 // List all remotes in repository
