@@ -143,6 +143,7 @@ try repository.listTags()
 
 // #4. git tag -l <pattern>
 try repository.listTags(options: .pattern("v-*"))
+```
 
 ### Getting status of files
 
