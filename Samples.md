@@ -164,9 +164,29 @@ for file in statusList {
         // handle required statuses
     }
     
+    // When just need to check for changes in index
+    if file.hasChangesInIndex {
+        // ...
+    }
+    
     // Get a file state in worktree:
     switch file.state.worktree {
         // handle required statuses
+    }
+    
+    // When just need to check for changes in worktree
+    if file.hasChangesInWorktree {
+        // ...
+    }
+    
+    // Check for conflicts
+    switch file.state.conflict {
+        // handle required statuses
+    }
+    
+    // When just need to check for conflicts without knowing a concrete state
+    if file.hasConflicts {
+        // ...
     }
 }
 ```
