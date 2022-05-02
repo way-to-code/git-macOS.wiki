@@ -5,6 +5,7 @@ Here you can find some examples how to use Git.framework
 1. [Working with remotes](#working-with-remotes)
 1. [Listing references](#listing-references)
 1. [Working with tags](#working-with-tags)
+1. [Status of files](#getting-status-of-files)
 
 ### Init a new repository and push to a remote
 
@@ -142,3 +143,29 @@ try repository.listTags()
 
 // #4. git tag -l <pattern>
 try repository.listTags(options: .pattern("v-*"))
+
+### Getting status of files
+
+> **Related commands**: 
+> - git status
+
+```swift
+// git status
+let statusList = try repository.listStatus()
+
+// Go throw each file that has modifications
+for file in statusList {
+    // Get a relative path to a file in a repository
+    print("file: \(file.path)")
+
+    // Get a file state in index
+    switch file.state.index {
+        // handle required statuses
+    }
+    
+    // Get a file state in worktree:
+    switch file.state.worktree {
+        // handle required statuses
+    }
+}
+```
