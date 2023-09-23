@@ -3,6 +3,7 @@ Here you can find some examples how to use Git.framework
 ## Table of contents
 1. [Init a new repository and push to a remote](#init-a-new-repository-and-push-to-a-remote)
 1. [Fetch & Pull](#fetch--pull)
+1. [Clone](#clone)
 1. [Working with remotes](#working-with-remotes)
 1. [Listing references](#listing-references)
 1. [Working with tags](#working-with-tags)
@@ -78,6 +79,32 @@ let pullOptions = GitPullOptions()
 pullOptions.autoCommit = true
 
 try repository.pull(options: pullOptions)
+```
+
+### Clone
+
+> **Related commands**: 
+> - git clone \<destination_url\> \<options\>
+
+#### Default options
+
+```swift
+// git clone <url> --no-single-branch --quiet --progress
+try repository.clone(atPath: localPath)
+```
+
+#### Custom options
+
+```swift
+let cloneOptions = GitCloneOptions()
+cloneOptions.depth = .head
+cloneOptions.quiet = true
+cloneOptions.progress = false
+cloneOptions.branches = .single(named: "main")
+cloneOptions.tags = .noTags
+
+// git clone <url> --depth 1 --quiet --single-branch --branch main --no-tags
+try repository.clone(atPath: localPath, options: cloneOptions)
 ```
 
 ### Working with remotes
