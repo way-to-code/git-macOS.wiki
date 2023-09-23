@@ -2,6 +2,7 @@ Here you can find some examples how to use Git.framework
 
 ## Table of contents
 1. [Init a new repository and push to a remote](#init-a-new-repository-and-push-to-a-remote)
+1. [Fetch & Pull](#fetch-&-pull)
 1. [Working with remotes](#working-with-remotes)
 1. [Listing references](#listing-references)
 1. [Working with tags](#working-with-tags)
@@ -44,6 +45,39 @@ pushOptions.branches = .single(name: "main", remote: originRemote)
 
 // #5: git push -u origin main
 try repository.push(options: pushOptions)
+```
+
+### Fetch & Pull
+
+> **Related commands**: 
+> - git fetch
+> - git pull
+
+#### Default options
+
+```swift
+// git fetch --all --tags
+try repository.fetchRemotes()
+
+// git pull --no-commit
+try repository.pull()
+```
+
+#### Custom options
+
+```swift
+let fetchOptions = GitFetchOptions()
+fetchOptions.force = true
+fetchOptions.tags = .none
+
+// git fetch --force --no-tags
+try repository.fetchRemotes(options: fetchOptions)
+
+// git pull --commit
+let pullOptions = GitPullOptions()
+pullOptions.autoCommit = true
+
+try repository.pull(options: pullOptions)
 ```
 
 ### Working with remotes
