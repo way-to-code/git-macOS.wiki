@@ -2,7 +2,7 @@ Here you can find some examples how to use Git.framework
 
 ## Table of contents
 1. [Init a new repository and push to a remote](#init-a-new-repository-and-push-to-a-remote)
-1. [Fetch & Pull](#fetch-&-pull)
+1. [Fetch & Pull](#fetch--pull)
 1. [Working with remotes](#working-with-remotes)
 1. [Listing references](#listing-references)
 1. [Working with tags](#working-with-tags)
