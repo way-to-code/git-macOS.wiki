@@ -107,6 +107,36 @@ cloneOptions.tags = .noTags
 try repository.clone(atPath: localPath, options: cloneOptions)
 ```
 
+#### Shallow clone + Partial clone + Sparse checkout
+
+```swift
+let cloneOptions = GitCloneOptions()
+
+// Limit the history of the clone to a single commit
+cloneOptions.depth = .head
+
+// Limit the list of branches to a single branch
+cloneOptions.branches = .single(named: "main")
+
+// Do not perform a checkout
+cloneOptions.checkout = .noCheckout
+
+// Indicate that the sparse checkout will be made
+cloneOptions.sparse = .sparse
+
+// Omit BLOB data during the clone
+cloneOptions.filter = .omitAllBlobs
+
+// git clone <url> --depth=1 --no-checkout --sparse --filter=blob:none --single-branch --branch main
+try repository.clone(atPath: localPath, options: cloneOptions)
+
+// git sparse-checkout add app/config
+try repo.sparseCheckoutAdd(files: ["app/config"])
+
+let reference = try repo.listReferences().references.first!
+try repo.checkout(reference: reference)
+```
+
 ### Working with remotes
 
 > **Related commands**: 
